@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paul T. Tavershima — Data & Insight. Data analytics and research across education, human development and international development.">
+  <meta name="theme-color" content="#10263F">
+  <title>Paul T. Tavershima | Data &amp; Insight</title>
+  <style>
+    :root{--navy:#10263F;--navy2:#183B59;--teal:#16A6A0;--aqua:#65D5D0;--gold:#E9A943;--ink:#1D2C3B;--muted:#647487;--paper:#F5F8FA;--line:#E2E9EE;--white:#fff;--radius:18px;--shadow:0 14px 40px rgba(16,38,63,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#dce8ef;font-size:.86rem}.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:10px 0}.topbar a{text-decoration:none;color:var(--aqua)}
+    header{background:linear-gradient(120deg,#10263F 0%,#183B59 72%,#155E68 100%);color:white;position:relative;overflow:hidden}
+    header:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(101,213,208,.22);border-radius:50%;right:-150px;top:-260px;box-shadow:0 0 0 42px rgba(101,213,208,.035),0 0 0 88px rgba(101,213,208,.025)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;position:relative;z-index:1}.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--aqua)}nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}nav a{text-decoration:none;color:#e1edf2;font-size:.92rem}nav a:hover{color:var(--aqua)}
+    .hero{padding:76px 0 96px;position:relative;z-index:1;max-width:780px}.eyebrow{color:var(--aqua);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800}.hero h1{font-size:clamp(2.8rem,7vw,5.3rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0 22px}.hero h1 span{color:var(--aqua)}.hero p{font-size:1.16rem;color:#d5e1e9;max-width:680px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;text-decoration:none;font-weight:750;font-size:.92rem}.btn.primary{background:var(--teal);color:white}.btn.secondary{border:1px solid rgba(255,255,255,.4);color:white}.btn:hover{transform:translateY(-1px)}
+    main{padding:68px 0}.section{margin-bottom:76px}.section-head{max-width:720px;margin-bottom:28px}.kicker{color:#138C88;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:850}.section h2{font-size:clamp(1.8rem,4vw,2.45rem);line-height:1.15;letter-spacing:-.035em;color:var(--navy);margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pillar,.project,.about-card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.pillar{padding:24px}.num{font-size:.75rem;font-weight:850;color:var(--teal);letter-spacing:.1em}.pillar h3{font-size:1.08rem;color:var(--navy);margin:10px 0 8px}.pillar p{color:var(--muted);font-size:.94rem;margin:0}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{padding:24px;display:flex;flex-direction:column;min-height:230px;position:relative}.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:850;color:#147F7B;background:#E8F7F6;padding:5px 9px;border-radius:999px}.project .index{font-size:.8rem;color:#8A98A5;font-weight:800}.project h3{font-size:1.16rem;line-height:1.3;color:var(--navy);margin:17px 0 9px}.project p{font-size:.93rem;color:var(--muted);margin:0 0 16px}.project .focus{margin-top:auto;color:#516476;font-size:.8rem;font-weight:700}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.about-card{padding:28px}.about-card h3{margin:0 0 12px;color:var(--navy)}.about-card p{color:var(--muted);margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:.82rem;color:#40556A}
+    .contact{background:var(--navy);color:white;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:22px}.contact h2{color:white;margin:0 0 8px}.contact p{color:#cbd9e2;margin:0}.contact .btn{background:var(--gold);color:var(--navy);white-space:nowrap}
+    footer{background:#0B1D30;color:#9FB1BF;padding:24px 0;font-size:.84rem}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--aqua);text-decoration:none}
+    @media(max-width:760px){nav{align-items:flex-start;gap:18px;flex-direction:column}nav ul{gap:16px;flex-wrap:wrap}.hero{padding:54px 0 70px}.pillars{grid-template-columns:1fr}.projects,.about-grid{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.topbar .wrap{flex-direction:column;gap:2px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Independent data analytics &amp; research portfolio</span><a href="https://github.com/paul-tavershima">GitHub · paul-tavershima</a></div></div>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation"><div class="brand">PAUL T. TAVERSHIMA <span>| DATA &amp; INSIGHT</span></div><ul><li><a href="#focus">Research areas</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <div class="hero">
+        <div class="eyebrow">Research · Analytics · Evidence · Impact</div>
+        <h1>Turning data into <span>insight.</span><br>Insight into action.</h1>
+        <p>I explore how data and research can help us better understand educational outcomes, human development challenges and international development priorities — and turn evidence into clearer decisions.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Explore the projects ↓</a><a class="btn secondary" href="https://github.com/paul-tavershima">View GitHub profile ↗</a></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="section" id="focus">
+      <div class="section-head"><div class="kicker">Research direction</div><h2>Three connected areas of inquiry</h2><p>My work sits at the intersection of education, human development and evidence-informed development practice.</p></div>
+      <div class="pillars">
+        <article class="pillar"><div class="num">01 / LEARNING</div><h3>Education &amp; Learning Analytics</h3><p>Understanding achievement, participation and learning patterns to inform teaching, assessment and more responsive educational support.</p></article>
+        <article class="pillar"><div class="num">02 / PEOPLE</div><h3>Human Development &amp; Socioeconomic Research</h3><p>Exploring food security, youth opportunity and the social and economic conditions that shape people's lives.</p></article>
+        <article class="pillar"><div class="num">03 / SYSTEMS</div><h3>Development Effectiveness &amp; Financing</h3><p>Examining development project performance and aid allocation to support transparency, learning and better decisions.</p></article>
+      </div>
+    </section>
+    <section class="section" id="projects">
+      <div class="section-head"><div class="kicker">Selected work</div><h2>Seven questions. Seven data stories.</h2><p>A developing portfolio of practical analyses using open datasets. Each project will document its research question, data, methods, findings, limitations and implications.</p></div>
+      <div class="projects">
+        <article class="project"><div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 01</span></div><h3>Understanding Mathematics Achievement</h3><p>Exploring how student, family and school-related factors are associated with mathematics performance in a Portuguese school dataset.</p><div class="focus">Focus: achievement · equity · student context</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 02</span></div><h3>Digital Learning Engagement &amp; Student Performance</h3><p>Investigating relationships between online classroom participation, learning-resource interaction and student performance levels.</p><div class="focus">Focus: engagement · participation · performance</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Human development</span><span class="index">PROJECT 03</span></div><h3>Africa's Food Security Challenge</h3><p>Examining food-security indicators alongside conflict and displacement patterns to explore pressures on agricultural and humanitarian resilience.</p><div class="focus">Focus: food security · conflict · vulnerability</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Human development</span><span class="index">PROJECT 04</span></div><h3>Youth Employment &amp; Economic Opportunity</h3><p>Exploring youth employment, NEET and education indicators across selected African countries, with attention to differences by sex and time.</p><div class="focus">Focus: youth · employment · opportunity</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Development effectiveness</span><span class="index">PROJECT 05</span></div><h3>What Do Development Project Ratings Tell Us?</h3><p>Analysing World Bank project performance ratings to identify broad patterns, variation and questions for development learning.</p><div class="focus">Focus: project performance · evaluation · learning</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Development financing</span><span class="index">PROJECT 06</span></div><h3>Following the Money: Aid Allocation &amp; Development Needs</h3><p>Comparing official development assistance indicators with selected development-need measures to explore how aid is distributed.</p><div class="focus">Focus: aid · allocation · development needs</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 07</span></div><h3>AI-Supported Mathematics Learning Analytics</h3><p>Investigating student response patterns, errors, attempts and hints to identify opportunities for more responsive mathematics instruction.</p><div class="focus">Focus: learning patterns · adaptive instruction · evidence</div></article>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <div class="section-head"><div class="kicker">About this work</div><h2>Curiosity guided by evidence.</h2></div>
+      <div class="about-grid">
+        <article class="about-card"><h3>Research approach</h3><p>I use data analysis and visualisation to ask focused questions, examine patterns and communicate findings in clear, practical language. I value transparent methods, appropriate interpretation and honest discussion of data limitations.</p><p>This portfolio is designed to make each analysis accessible: what was investigated, why it matters, what the data can tell us, and what it cannot establish.</p></article>
+        <article class="about-card"><h3>Tools &amp; methods</h3><p>My toolkit is developing through hands-on projects and applied research.</p><div class="chips"><span>Python</span><span>Pandas</span><span>Excel</span><span>SQL</span><span>Data visualisation</span><span>Exploratory analysis</span><span>Statistical reasoning</span><span>Research communication</span></div></article>
+      </div>
+    </section>
+    <section class="section" id="contact"><div class="contact"><div><div class="kicker">Connect</div><h2>Let's make evidence useful.</h2><p>For research conversations, collaboration and professional opportunities.</p></div><a class="btn" href="https://github.com/paul-tavershima">Connect on GitHub ↗</a></div></section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Paul T. Tavershima · Data &amp; Insight</span><span>Turning data into insight. Insight into action.</span></div></footer>
+</body>
+</html>
