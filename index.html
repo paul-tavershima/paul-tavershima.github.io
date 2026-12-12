@@ -178,6 +178,73 @@
     }
     @media(min-width:761px) and (max-width:1100px){.project{min-height:290px}}
 
+
+    /* Stronger visual direction: editorial masthead + bespoke project panels */
+    body{background:#f7f9fb;font-family:"DM Sans",sans-serif;color:#26394b}
+    .topbar{background:#10263f;color:#c6d6e0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .topbar .wrap{padding:9px 0}
+    header{background:linear-gradient(180deg,#fff 0%,#f2f7f8 100%);border-bottom:1px solid #e2eaee}
+    nav{border:0;padding:20px 0 16px}
+    nav .brand{font-size:.76rem;letter-spacing:.11em}
+    nav ul{gap:22px}
+    nav a{font-size:.8rem;letter-spacing:.015em}
+    .hero{
+      max-width:none;width:min(900px,100%);margin:0 auto 28px;padding:34px 38px 38px;
+      text-align:left;background:#fff;border:1px solid #e4ecef;border-radius:22px;
+      box-shadow:0 14px 36px rgba(16,38,63,.065);position:relative;overflow:hidden
+    }
+    .hero:after{content:"";position:absolute;right:-65px;top:-90px;width:240px;height:240px;border-radius:50%;
+      border:1px solid rgba(22,166,160,.2);box-shadow:0 0 0 22px rgba(22,166,160,.035),0 0 0 48px rgba(22,166,160,.025);pointer-events:none}
+    .hero .eyebrow{font-size:.63rem;letter-spacing:.2em}
+    .hero h1{font-size:clamp(1.85rem,3.3vw,2.55rem);max-width:680px;margin:13px 0 12px;line-height:1.16}
+    .hero p{margin:0 0 19px;max-width:700px;font-size:.91rem;line-height:1.75}
+    .hero .actions{justify-content:flex-start}
+    main{padding-top:54px}
+    .section-head{position:relative;padding-left:18px;margin-bottom:24px}
+    .section-head:before{content:"";position:absolute;left:0;top:3px;bottom:4px;width:3px;border-radius:4px;background:linear-gradient(#16a6a0,#e9a943)}
+    .section h2{font-size:clamp(1.4rem,2.4vw,1.85rem);margin:6px 0 7px}
+    .section-head p{font-size:.9rem;max-width:720px}
+    .pillars{gap:14px}
+    .pillar{border-radius:15px;min-height:180px;padding:23px 22px;background:#fff;box-shadow:0 7px 20px rgba(16,38,63,.045)}
+    .pillar:before{width:4px}
+    .pillar h3{font-size:.98rem}
+    .projects{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+    .project{
+      grid-column:span 4;min-height:300px;padding:23px 22px 20px;border-radius:17px;
+      background:linear-gradient(150deg,#fff 0%,#f9fcfd 100%);
+      border:1px solid #e0e9ee;box-shadow:0 8px 22px rgba(16,38,63,.055);
+      display:flex;flex-direction:column
+    }
+    .project:nth-child(4n+2){background:linear-gradient(150deg,#fff 0%,#f7fbfb 100%)}
+    .project:before{left:0;right:auto;top:0;bottom:0;width:4px;height:auto;border-radius:0}
+    .project:nth-child(3n+1):before{background:#16a6a0}
+    .project:nth-child(3n+2):before{background:#e9a943}
+    .project:nth-child(3n):before{background:#4b83a8}
+    .project:after{right:12px;bottom:0;font-size:6.4rem;color:rgba(16,55,78,.045)}
+    .project-top{align-items:center;margin-bottom:2px}
+    .tag{max-width:75%;font-size:.57rem;padding:5px 8px;border-radius:5px;letter-spacing:.06em}
+    .project .index{font-size:.58rem;letter-spacing:.11em}
+    .project h3{font-size:1rem;line-height:1.38;margin:17px 0 9px;max-width:95%}
+    .project p{font-size:.84rem;line-height:1.68}
+    .project .focus{margin-top:auto;font-size:.67rem;line-height:1.5;padding-top:12px}
+    .project:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(16,38,63,.12);border-color:#c4d9df}
+    .about-card{background:#fff;border-radius:16px}
+    .contact{border-radius:18px}
+    @media(max-width:980px){.projects{grid-template-columns:repeat(6,minmax(0,1fr))}.project{grid-column:span 3}}
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 32px)}
+      nav{gap:12px}
+      nav ul{gap:13px}
+      .hero{padding:25px 22px 27px;margin-bottom:20px;border-radius:16px}
+      .hero h1{font-size:1.85rem}
+      .hero:after{right:-140px;top:-125px}
+      main{padding-top:38px}
+      .projects{grid-template-columns:1fr;gap:13px}
+      .project{grid-column:auto;min-height:0;padding:21px 19px 18px}
+      .project h3{font-size:.98rem}
+      .section-head{padding-left:14px}
+    }
+
   </style>
 </head>
 <body>
