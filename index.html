@@ -74,9 +74,17 @@
     @media(max-width:760px){main{padding:54px 0 30px}.section{margin-bottom:64px}.hero{padding:54px 0 72px}.projects{grid-template-columns:1fr}.project{min-height:0;padding:24px}.pillar{padding:24px}.about-card{padding:25px}.contact{padding:30px}}
     @media(hover:none){.pillar:hover,.project:hover,.about-card:hover{transform:none;box-shadow:var(--shadow)}}
 
+
+    /* Full-width portfolio identity banner */
+    .identity-banner{background:#10263F;padding:0;line-height:0;overflow:hidden}
+    .identity-banner .wrap{width:min(1440px,100%);margin:0 auto}
+    .identity-banner img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain;object-position:center;background:#10263F}
+    @media(max-width:760px){.identity-banner .wrap{width:100%}.identity-banner img{max-height:none}}
+
   </style>
 </head>
 <body>
+  <section class="identity-banner" aria-label="Paul T. Tavershima Data and Insight portfolio banner"><div class="wrap"><img src="banner.webp" alt="Paul T. Tavershima | Data &amp; Insight — Turning data into insight. Insight into action. Seven research portfolio projects." fetchpriority="high"></div></section>
   <div class="topbar"><div class="wrap"><span>Independent data analytics &amp; research portfolio</span><a href="https://github.com/paul-tavershima">GitHub · paul-tavershima</a></div></div>
   <header>
     <div class="wrap">
