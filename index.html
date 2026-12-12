@@ -22,6 +22,58 @@
     footer{background:#0B1D30;color:#9FB1BF;padding:24px 0;font-size:.84rem}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--aqua);text-decoration:none}
     @media(max-width:760px){nav{align-items:flex-start;gap:18px;flex-direction:column}nav ul{gap:16px;flex-wrap:wrap}.hero{padding:54px 0 70px}.pillars{grid-template-columns:1fr}.projects,.about-grid{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.topbar .wrap{flex-direction:column;gap:2px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+    /* Refined typography, spacing and project-card hierarchy */
+    :root{--radius:22px;--shadow:0 12px 34px rgba(16,38,63,.075);--shadow-hover:0 20px 46px rgba(16,38,63,.14)}
+    body{font-size:16px;line-height:1.72;letter-spacing:.002em}
+    .topbar{letter-spacing:.025em}
+    .brand{font-size:.94rem;letter-spacing:.055em}
+    .hero{max-width:860px;padding:86px 0 104px}
+    .eyebrow,.kicker{font-size:.72rem;letter-spacing:.18em}
+    .hero h1{font-size:clamp(3rem,7.5vw,5.8rem);font-weight:850;line-height:1.01;letter-spacing:-.065em;margin:22px 0 24px}
+    .hero p{font-size:clamp(1.04rem,1.6vw,1.2rem);line-height:1.75;max-width:720px}
+    .btn{padding:13px 21px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+    .btn.primary{box-shadow:0 8px 20px rgba(22,166,160,.2)}
+    .btn.primary:hover{background:#118f8a;box-shadow:0 12px 24px rgba(22,166,160,.26)}
+    main{padding:78px 0 56px}
+    .section{margin-bottom:88px;scroll-margin-top:28px}
+    .section-head{margin-bottom:34px}
+    .section h2{font-weight:820;letter-spacing:-.045em;margin:10px 0 14px}
+    .section-head p{font-size:1.02rem;line-height:1.75;max-width:760px}
+    .pillars{gap:20px}
+    .pillar,.project,.about-card{border-radius:22px;box-shadow:0 8px 28px rgba(16,38,63,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+    .pillar{padding:28px 26px;position:relative;overflow:hidden}
+    .pillar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+    .pillar:nth-child(2):before{background:var(--gold)}
+    .pillar:nth-child(3):before{background:#3476a5}
+    .pillar:hover,.project:hover,.about-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c8d9e3}
+    .num{font-size:.7rem;letter-spacing:.14em}
+    .pillar h3{font-size:1.12rem;line-height:1.35;font-weight:780;margin:13px 0 10px}
+    .pillar p{font-size:.95rem;line-height:1.75}
+    .projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .project{padding:25px 23px 24px;min-height:286px;overflow:hidden}
+    .project:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--teal)}
+    .project:nth-child(3n+2):before{background:var(--gold)}
+    .project:nth-child(3n):before{background:#397ba6}
+    .project-top{align-items:flex-start}
+    .tag{font-size:.64rem;letter-spacing:.075em;padding:6px 10px;line-height:1.35;max-width:76%}
+    .project .index{font-size:.68rem;letter-spacing:.08em;color:#8392a0;white-space:nowrap;padding-top:5px}
+    .project h3{font-size:1.13rem;line-height:1.34;letter-spacing:-.025em;font-weight:800;margin:20px 0 11px}
+    .project p{font-size:.91rem;line-height:1.72;margin-bottom:20px}
+    .project .focus{border-top:1px solid #edf1f4;padding-top:13px;font-size:.76rem;line-height:1.5;color:#526a7d;letter-spacing:.015em}
+    .about-grid{gap:20px}
+    .about-card{padding:32px}
+    .about-card h3{font-size:1.14rem;font-weight:800}
+    .about-card p{line-height:1.8;font-size:.96rem}
+    .chips{gap:9px}
+    .chips span{background:#f5f9fb;border-color:#e1eaf0;padding:7px 12px;font-weight:650}
+    .contact{padding:42px;border-radius:26px;background:linear-gradient(115deg,#10263F,#183B59 70%,#155E68)}
+    .contact h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:820;letter-spacing:-.04em}
+    footer{letter-spacing:.015em}
+    @media(max-width:980px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){main{padding:54px 0 30px}.section{margin-bottom:64px}.hero{padding:54px 0 72px}.projects{grid-template-columns:1fr}.project{min-height:0;padding:24px}.pillar{padding:24px}.about-card{padding:25px}.contact{padding:30px}}
+    @media(hover:none){.pillar:hover,.project:hover,.about-card:hover{transform:none;box-shadow:var(--shadow)}}
+
   </style>
 </head>
 <body>
