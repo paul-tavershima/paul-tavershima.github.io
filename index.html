@@ -382,6 +382,45 @@
       .hero p,.pillar p,.project p,.about-card p,.section-head p{color:#3e5569}
     }
 
+
+    /* Consistent tile alignment: centred composition, justified body copy */
+    .pillar,.project,.about-card{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      text-align:center;
+    }
+    .pillar .num{display:block;text-align:center}
+    .pillar h3,.project h3,.about-card h3{text-align:center}
+    .pillar p,.project p,.about-card p{
+      text-align:justify;
+      text-align-last:left;
+      hyphens:auto;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .project-top{
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      text-align:center;
+    }
+    .project .tag{max-width:100%;text-align:center}
+    .project .index{width:100%;text-align:center;padding-top:2px}
+    .project .focus{
+      text-align:center;
+      text-wrap:pretty;
+      margin-left:auto;
+      margin-right:auto;
+      width:100%;
+    }
+    .about-card .chips{justify-content:center}
+    @media(max-width:760px){
+      .pillar,.project,.about-card{text-align:center}
+      .pillar p,.project p,.about-card p{text-align:justify}
+      .project-top{gap:7px}
+    }
+
   </style>
 </head>
 <body>
