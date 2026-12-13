@@ -438,6 +438,22 @@
     }
     .hero .actions{justify-content:center}
 
+
+    /* Research question and project navigation */
+    .project .research-question{margin:2px 0 12px;padding:10px 12px 11px;border-radius:10px;background:linear-gradient(135deg,#eef8f7,#f7fbfc);border:1px solid #d8ece9;text-align:left}
+    .project:nth-child(3n+2) .research-question{background:#fff9ed;border-color:#f0e4c9}
+    .project:nth-child(3n) .research-question{background:#f1f6fa;border-color:#dce8ef}
+    .research-question span{display:block;margin-bottom:5px;font:800 .57rem "Manrope",sans-serif;letter-spacing:.13em;color:#147f7a}
+    .project:nth-child(3n+2) .research-question span{color:#94641d}
+    .project:nth-child(3n) .research-question span{color:#376b8e}
+    .project .research-question p{margin:0;color:#173b52;font-size:.84rem;line-height:1.55;font-weight:750;text-align:left}
+    .project .project-link{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-top:13px;color:#087f7b;text-decoration:none;font:800 .75rem "Manrope",sans-serif;border-bottom:1px solid #9bd2cd;padding:0 1px 3px;transition:gap .18s ease,color .18s ease}
+    .project:nth-child(3n+2) .project-link{color:#94641d;border-color:#e8cc8d}
+    .project:nth-child(3n) .project-link{color:#376b8e;border-color:#b8cedd}
+    .project .project-link:hover{gap:12px;color:#10263f}
+    .project .focus{margin-top:auto}
+    @media(max-width:760px){.project .research-question{padding:10px 11px}.project .project-link{margin-top:12px}}
+
   </style>
 </head>
 <body>
@@ -466,13 +482,62 @@
     <section class="section" id="projects">
       <div class="section-head"><div class="kicker">Selected work</div><h2>Seven questions. Seven data stories.</h2><p>A developing portfolio of practical analyses using open datasets. Each project will document its research question, data, methods, findings, limitations and implications.</p></div>
       <div class="projects">
-        <article class="project" data-number="01"><div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 01</span></div><h3>Understanding Mathematics Achievement</h3><p>Exploring how student, family and school-related factors are associated with mathematics performance in a Portuguese school dataset.</p><div class="focus">Focus: achievement · equity · student context</div></article>
-        <article class="project" data-number="02"><div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 02</span></div><h3>Digital Learning Engagement &amp; Student Performance</h3><p>Investigating relationships between online classroom participation, learning-resource interaction and student performance levels.</p><div class="focus">Focus: engagement · participation · performance</div></article>
-        <article class="project" data-number="03"><div class="project-top"><span class="tag">Human development</span><span class="index">PROJECT 03</span></div><h3>Africa's Food Security Challenge</h3><p>Examining food-security indicators alongside conflict and displacement patterns to explore pressures on agricultural and humanitarian resilience.</p><div class="focus">Focus: food security · conflict · vulnerability</div></article>
-        <article class="project" data-number="04"><div class="project-top"><span class="tag">Human development</span><span class="index">PROJECT 04</span></div><h3>Youth Employment &amp; Economic Opportunity</h3><p>Exploring youth employment, NEET and education indicators across selected African countries, with attention to differences by sex and time.</p><div class="focus">Focus: youth · employment · opportunity</div></article>
-        <article class="project" data-number="05"><div class="project-top"><span class="tag">Development effectiveness</span><span class="index">PROJECT 05</span></div><h3>What Do Development Project Ratings Tell Us?</h3><p>Analysing World Bank project performance ratings to identify broad patterns, variation and questions for development learning.</p><div class="focus">Focus: project performance · evaluation · learning</div></article>
-        <article class="project" data-number="06"><div class="project-top"><span class="tag">Development financing</span><span class="index">PROJECT 06</span></div><h3>Following the Money: Aid Allocation &amp; Development Needs</h3><p>Comparing official development assistance indicators with selected development-need measures to explore how aid is distributed.</p><div class="focus">Focus: aid · allocation · development needs</div></article>
-        <article class="project" data-number="07"><div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 07</span></div><h3>AI-Supported Mathematics Learning Analytics</h3><p>Investigating student response patterns, errors, attempts and hints to identify opportunities for more responsive mathematics instruction.</p><div class="focus">Focus: learning patterns · adaptive instruction · evidence</div></article>
+        <article class="project" data-number="01" id="project-01">
+          <div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 01</span></div>
+          <h3>Understanding Mathematics Achievement</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>What factors are associated with differences in students’ mathematics achievement?</p></div>
+          <p>Explore how student characteristics, family circumstances and school-related factors relate to mathematics performance, using student records from two Portuguese schools.</p>
+          <div class="focus">Focus: achievement · equity · student context</div>
+          <a class="project-link" href="project-briefs.html#project-01">Explore project <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="project" data-number="02" id="project-02">
+          <div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 02</span></div>
+          <h3>Digital Learning Engagement &amp; Student Performance</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>How is students’ engagement with digital learning environments associated with their academic performance?</p></div>
+          <p>Investigate how participation, learning-resource interaction and classroom engagement indicators relate to student performance levels in an online learning environment.</p>
+          <div class="focus">Focus: engagement · participation · performance</div>
+          <a class="project-link" href="project-briefs.html#project-02">Explore project <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="project" data-number="03" id="project-03">
+          <div class="project-top"><span class="tag">Human development</span><span class="index">PROJECT 03</span></div>
+          <h3>Africa’s Food Security Challenge</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>How do conflict and displacement coincide with food-security pressures across selected African countries?</p></div>
+          <p>Bring together food-security, agricultural and conflict indicators to examine patterns of vulnerability and consider their implications for agricultural resilience and humanitarian response.</p>
+          <div class="focus">Focus: food security · conflict · vulnerability</div>
+          <a class="project-link" href="project-briefs.html#project-03">Explore project <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="project" data-number="04" id="project-04">
+          <div class="project-top"><span class="tag">Human development</span><span class="index">PROJECT 04</span></div>
+          <h3>Youth Employment &amp; Economic Opportunity</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>What do employment, education and NEET indicators reveal about youth economic opportunities in Africa?</p></div>
+          <p>Examine youth employment and education trends across selected African countries, highlighting differences by sex and changes over time.</p>
+          <div class="focus">Focus: youth · employment · opportunity</div>
+          <a class="project-link" href="project-briefs.html#project-04">Explore project <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="project" data-number="05" id="project-05">
+          <div class="project-top"><span class="tag">Development effectiveness</span><span class="index">PROJECT 05</span></div>
+          <h3>Development Project Performance</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>What do development project performance ratings tell us about the effectiveness of development interventions?</p></div>
+          <p>Analyse World Bank project evaluation ratings to identify performance patterns, differences across projects and lessons that may inform development practice.</p>
+          <div class="focus">Focus: project performance · evaluation · learning</div>
+          <a class="project-link" href="project-briefs.html#project-05">Explore project <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="project" data-number="06" id="project-06">
+          <div class="project-top"><span class="tag">Development financing</span><span class="index">PROJECT 06</span></div>
+          <h3>Following the Money: Aid Allocation &amp; Development Needs</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>Does the distribution of official development assistance reflect the development needs of recipient countries?</p></div>
+          <p>Compare aid-receipt indicators with selected development-need measures to explore how assistance is distributed across countries and whether notable gaps emerge.</p>
+          <div class="focus">Focus: aid · allocation · development needs</div>
+          <a class="project-link" href="project-briefs.html#project-06">Explore project <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="project" data-number="07" id="project-07">
+          <div class="project-top"><span class="tag">Education &amp; learning</span><span class="index">PROJECT 07</span></div>
+          <h3>AI-Supported Mathematics Learning Analytics</h3>
+          <div class="research-question"><span>RESEARCH QUESTION</span><p>What can student response patterns reveal about learning difficulties and opportunities for adaptive mathematics instruction?</p></div>
+          <p>Analyse student responses, repeated attempts, errors and hints in mathematics practice data to identify learning patterns and opportunities for more responsive instructional support.</p>
+          <div class="focus">Focus: learning patterns · adaptive instruction · evidence</div>
+          <a class="project-link" href="project-briefs.html#project-07">Explore project <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </section>
     <section class="section" id="about">
