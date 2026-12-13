@@ -245,6 +245,33 @@
       .section-head{padding-left:14px}
     }
 
+  
+    /* Subtle 3D depth and stronger contrast for the final project tile */
+    .projects{perspective:1400px;perspective-origin:50% 45%}
+    .project{
+      transform-style:preserve-3d;
+      backface-visibility:hidden;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 0 #e7edf1,0 8px 18px rgba(16,38,63,.055),0 15px 30px rgba(16,38,63,.035);
+      transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease;
+    }
+    .project > *{position:relative;z-index:1}
+    .project:after{z-index:0;opacity:.52;transform:translateZ(12px)}
+    .project:hover{
+      transform:perspective(1000px) rotateX(2.5deg) rotateY(-1deg) translateY(-7px) scale(1.012);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 3px 0 #dce7ec,0 18px 30px rgba(16,38,63,.12),0 28px 48px rgba(16,38,63,.075);
+      border-color:#bcd5dd;
+    }
+    .project:nth-child(7){background:linear-gradient(145deg,#fff 0%,#f1fbfa 100%);border-color:#cfe7e4}
+    .project:nth-child(7) h3{color:#102f49}
+    .project:nth-child(7) p{color:#536b7b}
+    .project:nth-child(7) .focus{color:#245e63;border-top-color:#d8ece9}
+    .project:nth-child(7):after{color:rgba(16,95,91,.055);opacity:.38}
+    @media(hover:none){
+      .project{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 0 #e7edf1,0 8px 18px rgba(16,38,63,.055)}
+      .project:hover{transform:none}
+    }
+    @media(prefers-reduced-motion:reduce){.project,.project:hover{transform:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
