@@ -482,6 +482,34 @@
     .about-portrait{width:116px;height:116px;flex:0 0 116px;object-fit:cover;object-position:center 28%;border-radius:50%;border:4px solid #fff;outline:2px solid #16a6a0;box-shadow:0 8px 22px rgba(16,38,63,.15)}
     .profile-intro .profile-label{margin-bottom:0}
     @media(max-width:760px){.profile-intro{flex-direction:column;align-items:center;text-align:center;gap:13px}.about-portrait{width:108px;height:108px;flex-basis:108px}}
+
+    /* Enforce a true circular crop for the About portrait */
+    #about .profile-intro > img.about-portrait{
+      display:block;
+      width:116px;
+      height:116px;
+      min-width:116px;
+      min-height:116px;
+      max-width:116px;
+      aspect-ratio:1 / 1;
+      flex:0 0 116px;
+      object-fit:cover;
+      object-position:center 28%;
+      border-radius:50% !important;
+      clip-path:circle(50% at 50% 50%);
+      overflow:hidden;
+      box-sizing:border-box;
+    }
+    @media(max-width:760px){
+      #about .profile-intro > img.about-portrait{
+        width:108px;
+        height:108px;
+        min-width:108px;
+        min-height:108px;
+        max-width:108px;
+        flex-basis:108px;
+      }
+    }
   </style>
 </head>
 <body>
