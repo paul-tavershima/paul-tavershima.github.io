@@ -454,6 +454,20 @@
     .project .focus{margin-top:auto}
     @media(max-width:760px){.project .research-question{padding:10px 11px}.project .project-link{margin-top:12px}}
 
+
+    /* Professional profile and credential presentation */
+    .profile-grid{grid-template-columns:1.35fr .85fr;align-items:stretch}
+    .profile-card{grid-row:span 2}
+    .profile-label{font:800 .61rem "Manrope",sans-serif;letter-spacing:.16em;color:#138f8a;margin-bottom:12px}
+    .profile-card h3,.credentials-card h3,.methods-card h3{font-size:1.12rem;line-height:1.4;color:#17344e;margin:0 0 13px}
+    .profile-card p,.methods-card p{font-size:.88rem;line-height:1.8;text-align:left}
+    .credential-list{list-style:none;margin:0;padding:0;text-align:left}
+    .credential-list li{padding:11px 0;border-bottom:1px solid #edf1f4}
+    .credential-list li:last-child{border-bottom:0}
+    .credential-list strong{display:block;color:#173b52;font-size:.84rem;line-height:1.45}
+    .credential-list span{display:block;color:#718091;font-size:.76rem;margin-top:3px}
+    .methods-card .chips{justify-content:flex-start}
+    @media(max-width:760px){.profile-grid{grid-template-columns:1fr}.profile-card{grid-row:auto}.profile-card p,.methods-card p{text-align:justify}.methods-card .chips{justify-content:center}}
   </style>
 </head>
 <body>
