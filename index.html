@@ -483,8 +483,13 @@
     .profile-intro .profile-label{margin-bottom:0}
     @media(max-width:760px){.profile-intro{flex-direction:column;align-items:center;text-align:center;gap:13px}.about-portrait{width:108px;height:108px;flex-basis:108px}}
 
-    /* Enforce a true circular crop for the About portrait */
-    #about .profile-intro > .about-portrait-frame{display:block !important; flex:0 0 142px !important; width:142px !important; height:174px !important; border-radius:18px !important; background-size:cover !important; background-position:center 25% !important;}\n    @media(max-width:760px){#about .profile-intro > .about-portrait-frame{width:132px !important;height:162px !important;flex-basis:132px !important;}}
+    /* About portrait: reliable image element inside a rounded frame */
+    #about .about-portrait-frame{display:block!important;position:relative!important;overflow:hidden!important;border-radius:18px!important}
+    #about .about-portrait-frame img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important}
+    @media(max-width:760px){
+      #about .profile-intro{align-items:center}
+      #about .about-portrait-frame{width:132px!important;height:162px!important;flex-basis:132px!important}
+    }
   </style>
 </head>
 <body>
@@ -576,7 +581,9 @@
       <div class="about-grid profile-grid">
         <article class="about-card profile-card">
           <div class="profile-intro">
-            <div class="about-portrait-frame" role="img" aria-label="Portrait of Paul Tavershima" style="display:block !important; visibility:visible !important; opacity:1 !important; position:relative; z-index:5; flex:0 0 142px !important; width:142px !important; height:174px !important; min-width:142px !important; max-width:142px !important; background-image:url('https://paul-tavershima.github.io/assets/paul-about-portrait.webp?v=4'); background-size:cover; background-position:center 25%; background-repeat:no-repeat; border-radius:18px; border:3px solid #ffffff; outline:2px solid #16a6a0; box-shadow:0 8px 22px rgba(16,38,63,.15);"></div>
+            <div class="about-portrait-frame" style="display:block !important; visibility:visible !important; opacity:1 !important; position:relative; z-index:10; flex:0 0 142px !important; width:142px !important; height:174px !important; min-width:142px !important; max-width:142px !important; overflow:hidden; border-radius:18px; border:3px solid #ffffff; outline:2px solid #16a6a0; box-shadow:0 8px 22px rgba(16,38,63,.15); background:#eaf2f6;">
+              <img src="https://paul-tavershima.github.io/assets/paul-about-portrait.webp?v=5" alt="Portrait of Paul Tavershima" width="142" height="174" loading="eager" style="display:block !important; visibility:visible !important; opacity:1 !important; position:absolute !important; inset:0 !important; z-index:11 !important; width:100% !important; height:100% !important; min-width:100% !important; max-width:none !important; object-fit:cover !important; object-position:center 25% !important; border:0 !important; border-radius:0 !important; margin:0 !important; padding:0 !important;">
+            </div>
             <div>
               <div class="profile-label">PROFESSIONAL PROFILE</div>
               <h3>Education and programme professional with an analytical perspective.</h3>
