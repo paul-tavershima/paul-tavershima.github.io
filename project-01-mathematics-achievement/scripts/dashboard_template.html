@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics achievement dashboard | Paul T. Tavershima</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fa;color:#26394b;font:15px/1.6 "DM Sans",Arial,sans-serif}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header{background:linear-gradient(120deg,#10263f,#164b5b);color:#fff;padding:22px 0 26px}
+header a{color:#8ce4dc;font-weight:700;text-decoration:none}h1,h2,h3{font-family:"Manrope",sans-serif;color:#10263f;line-height:1.25}h1{color:#fff;margin:12px 0 4px;font-size:clamp(1.5rem,4vw,2.1rem)}
+.filters{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2eaee;padding:10px 0}.filters .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+label{font-size:.82rem;font-weight:700}select{font:inherit;padding:5px 8px;border:1px solid #c8d9e3;border-radius:8px;background:#fff;color:#10263f;margin-left:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi,.card{background:#fff;border:1px solid #e2eaee;border-radius:14px;padding:16px 18px;min-width:0}
+.kpi b{display:block;font:800 1.8rem "Manrope",sans-serif;color:#10263f}.kpi span{font-size:.8rem;color:#53697c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h2{font-size:1.05rem;margin:0 0 4px}.card p{margin:4px 0 8px;color:#53697c;font-size:.87rem}.full{grid-column:1/-1}
+svg{width:100%;height:auto;display:block;font:12px "DM Sans",sans-serif;fill:#53697c}
+.legend{display:flex;gap:14px;font-size:.8rem;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:6px 8px;border-bottom:1px solid #e2eaee;text-align:left}th{color:#10263f}.tw{overflow-x:auto}
+details summary{cursor:pointer;font-size:.82rem;color:#0f7d79;font-weight:700;margin-top:8px}
+#tip{position:fixed;pointer-events:none;background:#10263f;color:#fff;padding:6px 9px;border-radius:7px;font-size:.8rem;display:none;z-index:9;max-width:240px}
+footer{margin:22px 0;font-size:.8rem;color:#53697c}footer a{color:#0f7d79;overflow-wrap:anywhere}
+@media(max-width:760px){#prog svg,#zb svg{font-size:16px}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.card svg{min-width:0}}
+</style></head><body>
+<header><div class="wrap"><a href="../">← Project page</a><h1>Mathematics achievement dashboard</h1><div>395 students · two Portuguese secondary schools · grades 0–20 · Paul T. Tavershima | Data &amp; Insight</div></div></header>
+<div class="filters"><div class="wrap">
+<label>Students<select id="fz"><option value="all">All final grades</option><option value="pos">Positive final grades only</option></select></label>
+<label>School<select id="fs"><option value="">Both</option><option value="GP">Gabriel Pereira</option><option value="MS">Mousinho da Silveira</option></select></label>
+<label>Sex<select id="fx"><option value="">All</option><option value="F">Female</option><option value="M">Male</option></select></label>
+<span id="note" style="font-size:.8rem;color:#805a1d"></span></div></div>
+<main class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section class="card full"><h2>Final grade distribution</h2><p>Zero is a separate spike, shown in gold. Pass mark is 10.</p><div id="hist"></div></section>
+<section class="card"><h2>Demographic and family comparisons</h2><p>Mean final grade with 95% interval. <label>Factor<select id="f1"></select></label></p><div id="g1"></div></section>
+<section class="card"><h2>Behaviour and school patterns</h2><p>Mean final grade with 95% interval. <label>Factor<select id="f2"></select></label></p><div id="g2"></div></section>
+<section class="card"><h2>G1 → G2 → G3 progression</h2><p>Mean grade by period.</p><div class="legend"><span><i style="background:#16A6A0"></i>Positive final grade</span><span><i style="background:#A86F12"></i>Zero final grade</span></div><div id="prog"></div></section>
+<section class="card"><h2>The zero grades</h2><p>Share with a zero final grade, by first-period grade.</p><div id="zb"></div><p id="zt"></p></section>
+<section class="card full"><h2>Important statistical findings</h2><p>From the full analysis of all 395 students; these do not change with the filters.</p><div class="tw"><table>
+<tr><th>Relationship with final grade</th><th>All students</th><th>Positive grades only</th></tr>
+<tr><td>Second-period grade (Pearson r)</td><td>.90</td><td>.97</td></tr><tr><td>Past failures (Spearman ρ)</td><td>−.36</td><td>−.30</td></tr><tr><td>Mother's education (ρ)</td><td>.23</td><td>.19</td></tr>
+<tr><td>Going out (ρ)</td><td>−.17</td><td>−.19</td></tr><tr><td>Absences (ρ)</td><td>.02 (not significant)</td><td>−.24</td></tr><tr><td>Background-factor regression (R²)</td><td>.20</td><td>.25</td></tr></table></div></section>
+<section class="card full"><h2>Conclusion and limitations</h2><p style="color:#26394b">Earlier grades and past failures are the clearest signals. Family and behaviour factors matter modestly. The 38 zeros all have zero recorded absences and need explanation before being treated as ordinary low scores.</p>
+<p>Associations only, not causes. Two Portuguese schools, data published in 2008; not representative of other settings. School support goes disproportionately to students who may already struggle, so lower grades among recipients do not show it is harmful. A zero does not show lack of effort or non-attendance. Filtered groups under 10 students have no interval drawn.</p></section>
+</div>
+<footer>Data: Cortez, P. (2008). <i>Student performance</i> [Data set]. UCI Machine Learning Repository, CC BY 4.0. <a href="https://doi.org/10.24432/C5TG7T">https://doi.org/10.24432/C5TG7T</a></footer>
+</main><div id="tip"></div>
+<script>
+const COLS=__COLS__, ROWS=__ROWS__;
+const D=ROWS.map(r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]])));
+const $=id=>document.getElementById(id), N='#10263F', T='#16A6A0', G='#A86F12';
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const tcrit=n=>1.96+2.4/(n-1)+3/((n-1)**2); // close approximation to t(.975)
+const FAM={sex:['Sex',{F:'Female',M:'Male'}],address:['Home address',{R:'Rural',U:'Urban'}],age:['Age',{}],Medu:["Mother's education",{0:'None',1:'Primary',2:'5th–9th',3:'Secondary',4:'Higher'}],Fedu:["Father's education",{0:'None',1:'Primary',2:'5th–9th',3:'Secondary',4:'Higher'}],Mjob:["Mother's job",{at_home:'At home'}],famsup:['Family support',{}],famsize:['Family size',{LE3:'3 or fewer',GT3:'Over 3'}]};
+const BEH={failures:['Past failures',{}],studytime:['Weekly study time',{1:'<2h',2:'2–5h',3:'5–10h',4:'>10h'}],goout:['Going out (1–5)',{}],Walc:['Weekend alcohol (1–5)',{}],schoolsup:['School support',{}],paid:['Paid classes',{}],activities:['Activities',{}],internet:['Home internet',{}],higher:['Wants higher education',{}]};
+for(const [id,o] of [['f1',FAM],['f2',BEH]]) $(id).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('f1').value='Medu';
+const svg=(w,h,b,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${b}</svg>`;
+const txt=(x,y,s,a='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${extra}>${s}</text>`;
+function bars(el,labels,vals,colors,tips,label,fmt,W=460,H=240){
+  const max=Math.max(...vals,1e-9)*1.15,bw=(W-20)/vals.length;let b=`<line x1="10" x2="${W-10}" y1="${H-28}" y2="${H-28}" stroke="#B8C6D1"/>`;
+  vals.forEach((v,i)=>{const h=v/max*(H-50),x=10+i*bw,w=Math.max(bw-3,2),y=H-28-h;
+    b+=`<g data-tip="${tips[i]}"><rect x="${x}" y="20" width="${bw}" height="${H-48}" fill="transparent"/>`+(h?`<path fill="${colors[i]}" d="M${x} ${H-28}V${y+Math.min(4,h)}q0 -${Math.min(4,h)} 4 -${Math.min(4,h)}H${x+w-4}q4 0 4 ${Math.min(4,h)}V${H-28}Z"/>`:'')+`</g>`+txt(x+w/2,H-12,labels[i]);
+    if(fmt)b+=txt(x+w/2,y-5,fmt(v),'middle','fill="#10263F" font-weight="700"')});
+  $(el).innerHTML=svg(W,H,b,label);
+}
+function dots(el,rows,key,meta){
+  const lv=[...new Set(rows.map(r=>r[key]))].sort(),W=Math.max(300,Math.min(460,$(el).clientWidth)),L=W<400?118:150,row=34,H=lv.length*row+36,x=v=>L+Math.max(0,Math.min(20,v))/20*(W-L-20);
+  let b='';for(let v=0;v<=20;v+=5)b+=`<line x1="${x(v)}" x2="${x(v)}" y1="6" y2="${H-28}" stroke="#E2E9EE"/>`+txt(x(v),H-12,v);
+  lv.forEach((l,i)=>{const a=rows.filter(r=>r[key]===l).map(r=>r.G3),m=mean(a),n=a.length,y=22+i*row,name=meta[1][l]??l,e=n>=10?tcrit(n)*sd(a)/Math.sqrt(n):0;
+    b+=`<g data-tip="${name}: mean ${m.toFixed(1)}, n = ${n}${e?`, 95% CI ${(m-e).toFixed(1)}–${(m+e).toFixed(1)}`:' (too few for an interval)'}"><rect x="0" y="${y-16}" width="${W}" height="${row}" fill="transparent"/>`+txt(L-10,y+4,`${name} (${n})`,'end')+(e?`<line x1="${x(m-e)}" x2="${x(m+e)}" y1="${y}" y2="${y}" stroke="${N}" stroke-width="2"/>`:'')+`<circle cx="${x(m)}" cy="${y}" r="5.5" fill="${n>=10?N:'#fff'}" stroke="${N}" stroke-width="2"/>`+txt(x(m),y-9,m.toFixed(1),'middle','fill="#10263F" font-size="11"')+`</g>`});
+  $(el).innerHTML=svg(W,H,b,meta[0]);
+}
+function draw(){
+  const base=D.filter(r=>(!$('fs').value||r.school===$('fs').value)&&(!$('fx').value||r.sex===$('fx').value));
+  const rows=$('fz').value==='pos'?base.filter(r=>r.G3>0):base;
+  $('note').textContent=$('fz').value==='pos'?'Sensitivity view: not representative of all students.':'';
+  const g=rows.map(r=>r.G3),z=base.filter(r=>r.G3===0),p=base.filter(r=>r.G3>0),sorted=[...g].sort((a,b)=>a-b),n=sorted.length,med=(sorted[(n-1)>>1]+sorted[n>>1])/2;
+  $('kpis').innerHTML=[[n,'students in view'],[mean(g).toFixed(1),`mean final grade (median ${med})`],[(100*g.filter(x=>x<10).length/n).toFixed(0)+'%','below the pass mark of 10'],[z.length,`zero grades (${(100*z.length/base.length).toFixed(1)}% of school/sex selection)`]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
+  const c=Array.from({length:21},(_,i)=>g.filter(x=>x===i).length);
+  bars('hist',c.map((_,i)=>i),c,c.map((_,i)=>i?T:G),c.map((v,i)=>`Grade ${i}: ${v} students`),'Histogram of final grades',null,Math.max(330,$('hist').clientWidth),230);
+  dots('g1',rows,$('f1').value,FAM[$('f1').value]); dots('g2',rows,$('f2').value,BEH[$('f2').value]);
+  const series=[[p,T],[z,G]],px=i=>60+i*170,py=v=>190-v/14*170;let b='';
+  for(let v=0;v<=14;v+=7)b+=`<line x1="40" x2="440" y1="${py(v)}" y2="${py(v)}" stroke="#E2E9EE"/>`+txt(30,py(v)+4,v,'end');
+  ['G1','G2','G3'].forEach((k,i)=>b+=txt(px(i),212,k));
+  series.forEach(([s,col])=>{if(!s.length||($('fz').value==='pos'&&col===G))return;const m=['G1','G2','G3'].map(k=>mean(s.map(r=>r[k])));
+    b+=`<polyline fill="none" stroke="${col}" stroke-width="2" points="${m.map((v,i)=>px(i)+','+py(v)).join(' ')}"/>`;
+    m.forEach((v,i)=>b+=`<g data-tip="G${i+1}: mean ${v.toFixed(1)} (n = ${s.length})"><circle cx="${px(i)}" cy="${py(v)}" r="12" fill="transparent"/><circle cx="${px(i)}" cy="${py(v)}" r="5" fill="${col}" stroke="#fff" stroke-width="2"/></g>`+txt(px(i)+9,py(v)-9,v.toFixed(1),'start','fill="#10263F"'))});
+  $('prog').innerHTML=svg(480,220,b,'Grade progression');
+  const bands=[['≤7',0,7],['8–9',8,9],['10–11',10,11],['12–13',12,13],['14+',14,20]].map(([l,a,h])=>{const s=base.filter(r=>r.G1>=a&&r.G1<=h);return [l,s.length,s.filter(r=>r.G3===0).length]});
+  bars('zb',bands.map(x=>x[0]),bands.map(x=>x[1]?100*x[2]/x[1]:0),bands.map(()=>G),bands.map(x=>`G1 ${x[0]}: ${x[2]} of ${x[1]} students ended on zero`),'Zero rate by first-period grade',v=>v.toFixed(0)+'%');
+  const za=z.filter(r=>r.absences===0).length,pa=p.filter(r=>r.absences===0).length;
+  $('zt').innerHTML=z.length?`<b>${za} of ${z.length}</b> zero-grade students have zero recorded absences, against ${pa} of ${p.length} others (${(100*pa/p.length).toFixed(0)}%). The data do not record why. This panel always includes zero grades.`:'No zero grades in this selection.';
+}
+for(const id of ['fz','fs','fx','f1','f2']) $(id).onchange=draw;
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]'),tip=$('tip');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=(e.clientY+14)+'px'});
+draw(); addEventListener('resize',draw);
+</script></body></html>

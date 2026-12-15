@@ -1,0 +1,34 @@
+variable,group,type,description,values
+school,Demographic,categorical,Student school,GP = Gabriel Pereira; MS = Mousinho da Silveira
+sex,Demographic,binary,Student sex,F; M
+age,Demographic,integer,Age in years,15–22
+address,Demographic,binary,Home address type,U = urban; R = rural
+famsize,Family,binary,Family size,LE3 = 3 or fewer; GT3 = more than 3
+Pstatus,Family,binary,Parents' cohabitation status,T = together; A = apart
+Medu,Family,ordinal,Mother's education,0 none; 1 primary (4th grade); 2 5th–9th grade; 3 secondary; 4 higher
+Fedu,Family,ordinal,Father's education,as Medu
+Mjob,Family,categorical,Mother's job,teacher; health; services; at_home; other
+Fjob,Family,categorical,Father's job,as Mjob
+reason,School,categorical,Reason for choosing school,home; reputation; course; other
+guardian,Family,categorical,Guardian,mother; father; other
+traveltime,School,ordinal,Home-to-school travel time,1 <15 min; 2 15–30; 3 30–60; 4 >1 h
+studytime,Behaviour,ordinal,Weekly study time,1 <2 h; 2 2–5; 3 5–10; 4 >10 h
+failures,Behaviour,ordinal,Past class failures,"n if 1≤n<3, else 4 (observed 0–3)"
+schoolsup,School,binary,Extra educational support from school,yes; no
+famsup,Family,binary,Family educational support,yes; no
+paid,School,binary,Extra paid classes in the course subject,yes; no
+activities,School,binary,Extracurricular activities,yes; no
+nursery,Family,binary,Attended nursery school,yes; no
+higher,Behaviour,binary,Wants to take higher education,yes; no
+internet,Family,binary,Internet access at home,yes; no
+romantic,Behaviour,binary,In a romantic relationship,yes; no
+famrel,Family,ordinal,Quality of family relationships,1 very bad – 5 excellent
+freetime,Behaviour,ordinal,Free time after school,1 very low – 5 very high
+goout,Behaviour,ordinal,Going out with friends,1 very low – 5 very high
+Dalc,Behaviour,ordinal,Workday alcohol consumption,1 very low – 5 very high
+Walc,Behaviour,ordinal,Weekend alcohol consumption,1 very low – 5 very high
+health,Behaviour,ordinal,Current health status,1 very bad – 5 very good
+absences,Behaviour,integer,Number of school absences,documented 0–93 (observed 0–75)
+G1,Achievement,integer,First-period grade,0–20
+G2,Achievement,integer,Second-period grade,0–20
+G3,Achievement (outcome),integer,Final grade,0–20

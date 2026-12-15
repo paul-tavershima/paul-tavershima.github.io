@@ -1,0 +1,59 @@
+variable,level,zero_n,zero_pct,positive_n,positive_pct,method,statistic,p,effect,effect_name,q_BH
+school,GP,34,89.47368,315,88.23529,Fisher exact,0.05119,1.0,0.01138,Cramer's V,1.0
+school,MS,4,10.52632,42,11.76471,Fisher exact,0.05119,1.0,0.01138,Cramer's V,1.0
+sex,F,23,60.52632,185,51.82073,chi-square,1.0441,0.30687,0.05141,Cramer's V,0.61374
+sex,M,15,39.47368,172,48.17927,chi-square,1.0441,0.30687,0.05141,Cramer's V,0.61374
+address,R,10,26.31579,78,21.84874,chi-square,0.39579,0.52927,0.03165,Cramer's V,0.67582
+address,U,28,73.68421,279,78.15126,chi-square,0.39579,0.52927,0.03165,Cramer's V,0.67582
+famsize,GT3,31,81.57895,250,70.02801,chi-square,2.23189,0.13519,0.07517,Cramer's V,0.32919
+famsize,LE3,7,18.42105,107,29.97199,chi-square,2.23189,0.13519,0.07517,Cramer's V,0.32919
+Pstatus,A,2,5.26316,39,10.92437,Fisher exact,1.18326,0.40355,0.05473,Cramer's V,0.67582
+Pstatus,T,36,94.73684,318,89.07563,Fisher exact,1.18326,0.40355,0.05473,Cramer's V,0.67582
+schoolsup,no,37,97.36842,307,85.9944,Fisher exact,3.95138,0.04339,0.10002,Cramer's V,0.13884
+schoolsup,yes,1,2.63158,50,14.0056,Fisher exact,3.95138,0.04339,0.10002,Cramer's V,0.13884
+famsup,no,15,39.47368,138,38.65546,chi-square,0.00969,0.92159,0.00495,Cramer's V,0.97867
+famsup,yes,23,60.52632,219,61.34454,chi-square,0.00969,0.92159,0.00495,Cramer's V,0.97867
+paid,no,30,78.94737,184,51.54062,chi-square,10.39134,0.00127,0.16219,Cramer's V,0.0081
+paid,yes,8,21.05263,173,48.45938,chi-square,10.39134,0.00127,0.16219,Cramer's V,0.0081
+activities,no,17,44.73684,177,49.57983,chi-square,0.32231,0.57022,0.02857,Cramer's V,0.67582
+activities,yes,21,55.26316,180,50.42017,chi-square,0.32231,0.57022,0.02857,Cramer's V,0.67582
+nursery,no,10,26.31579,71,19.88796,chi-square,0.87049,0.35082,0.04694,Cramer's V,0.66037
+nursery,yes,28,73.68421,286,80.11204,chi-square,0.87049,0.35082,0.04694,Cramer's V,0.66037
+higher,no,6,15.78947,14,3.92157,Fisher exact,10.06319,0.00754,0.15961,Cramer's V,0.03304
+higher,yes,32,84.21053,343,96.07843,Fisher exact,10.06319,0.00754,0.15961,Cramer's V,0.03304
+internet,no,8,21.05263,58,16.2465,chi-square,0.57003,0.45025,0.03799,Cramer's V,0.67582
+internet,yes,30,78.94737,299,83.7535,chi-square,0.57003,0.45025,0.03799,Cramer's V,0.67582
+romantic,no,18,47.36842,245,68.62745,chi-square,6.97599,0.00826,0.13289,Cramer's V,0.03304
+romantic,yes,20,52.63158,112,31.37255,chi-square,6.97599,0.00826,0.13289,Cramer's V,0.03304
+Mjob,at_home,9,23.68421,50,14.0056,chi-square (some expected counts < 5),3.30283,0.50848,0.09144,Cramer's V,0.67582
+Mjob,health,2,5.26316,32,8.96359,chi-square (some expected counts < 5),3.30283,0.50848,0.09144,Cramer's V,0.67582
+Mjob,other,14,36.84211,127,35.57423,chi-square (some expected counts < 5),3.30283,0.50848,0.09144,Cramer's V,0.67582
+Mjob,services,9,23.68421,94,26.33053,chi-square (some expected counts < 5),3.30283,0.50848,0.09144,Cramer's V,0.67582
+Mjob,teacher,4,10.52632,54,15.12605,chi-square (some expected counts < 5),3.30283,0.50848,0.09144,Cramer's V,0.67582
+Fjob,at_home,3,7.89474,17,4.7619,chi-square (some expected counts < 5),2.61073,0.62492,0.0813,Cramer's V,0.7142
+Fjob,health,0,0.0,18,5.04202,chi-square (some expected counts < 5),2.61073,0.62492,0.0813,Cramer's V,0.7142
+Fjob,other,21,55.26316,196,54.90196,chi-square (some expected counts < 5),2.61073,0.62492,0.0813,Cramer's V,0.7142
+Fjob,services,11,28.94737,100,28.0112,chi-square (some expected counts < 5),2.61073,0.62492,0.0813,Cramer's V,0.7142
+Fjob,teacher,3,7.89474,26,7.28291,chi-square (some expected counts < 5),2.61073,0.62492,0.0813,Cramer's V,0.7142
+reason,course,19,50.0,126,35.29412,chi-square (some expected counts < 5),6.04611,0.10939,0.12372,Cramer's V,0.2917
+reason,home,12,31.57895,97,27.17087,chi-square (some expected counts < 5),6.04611,0.10939,0.12372,Cramer's V,0.2917
+reason,other,1,2.63158,35,9.80392,chi-square (some expected counts < 5),6.04611,0.10939,0.12372,Cramer's V,0.2917
+reason,reputation,6,15.78947,99,27.73109,chi-square (some expected counts < 5),6.04611,0.10939,0.12372,Cramer's V,0.2917
+guardian,father,8,21.05263,82,22.96919,chi-square (some expected counts < 5),1.44963,0.48441,0.06058,Cramer's V,0.67582
+guardian,mother,25,65.78947,248,69.46779,chi-square (some expected counts < 5),1.44963,0.48441,0.06058,Cramer's V,0.67582
+guardian,other,5,13.15789,27,7.56303,chi-square (some expected counts < 5),1.44963,0.48441,0.06058,Cramer's V,0.67582
+age,mean,38,17.07895,357,16.65546,Mann-Whitney U,8132.0,0.03849,0.19888,rank-biserial r,0.13686
+Medu,mean,38,2.31579,357,2.79552,Mann-Whitney U,5067.0,0.00774,-0.25299,rank-biserial r,0.03304
+Fedu,mean,38,2.28947,357,2.54622,Mann-Whitney U,5860.5,0.15431,-0.136,rank-biserial r,0.32919
+traveltime,mean,38,1.60526,357,1.43137,Mann-Whitney U,7595.5,0.14821,0.11978,rank-biserial r,0.32919
+studytime,mean,38,1.97368,357,2.04202,Mann-Whitney U,6382.0,0.5163,-0.05912,rank-biserial r,0.67582
+failures,mean,38,0.92105,357,0.27171,Mann-Whitney U,9243.5,0.0,0.36275,rank-biserial r,0.0
+famrel,mean,38,3.84211,357,3.95518,Mann-Whitney U,6428.5,0.56723,-0.05226,rank-biserial r,0.67582
+freetime,mean,38,3.13158,357,3.2465,Mann-Whitney U,6320.0,0.46799,-0.06826,rank-biserial r,0.67582
+goout,mean,38,3.21053,357,3.09804,Mann-Whitney U,7161.5,0.55877,0.0558,rank-biserial r,0.67582
+Dalc,mean,38,1.34211,357,1.4958,Mann-Whitney U,6678.5,0.84732,-0.01541,rank-biserial r,0.93497
+Walc,mean,38,1.92105,357,2.33053,Mann-Whitney U,5573.5,0.06005,-0.17831,rank-biserial r,0.17469
+health,mean,38,3.60526,357,3.54902,Mann-Whitney U,6825.5,0.94809,0.00627,rank-biserial r,0.97867
+absences,mean,38,0.0,357,6.31653,Mann-Whitney U,1463.0,0.0,-0.78431,rank-biserial r,0.0
+G1,mean,38,7.52632,357,11.26891,Mann-Whitney U,2213.5,0.0,-0.67367,rank-biserial r,0.0
+G2,mean,38,4.65789,357,11.35854,Mann-Whitney U,1090.0,0.0,-0.8393,rank-biserial r,0.0

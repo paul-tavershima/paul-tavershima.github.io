@@ -1,0 +1,17 @@
+measure,value,unit
+Students,395.0,count
+Mean final grade (all),10.4152,points
+SD final grade (all),4.5814,points
+Median final grade (all),11.0,points
+Zero final grades,38.0,count
+Zero final grades share,9.6203,%
+Below pass mark 10 (all),130.0,count
+Zero-grade records with zero absences,38.0,count
+Positive-grade students with zero absences,77.0,count
+Pearson r G2-G3 (all),0.9049,r
+Spearman failures-G3 (all),-0.3612,rho
+Spearman absences-G3 (all),0.0177,rho
+Spearman absences-G3 (positive),-0.2442,rho
+Background model R2 (all),0.2036,R2
+Background model R2 (positive),0.2483,R2
+G1+G2 model R2 (all),0.8222,R2

@@ -1,0 +1,17 @@
+variable,documented_min,documented_max,out_of_range
+age,15,22,0
+Medu,0,4,0
+Fedu,0,4,0
+traveltime,1,4,0
+studytime,1,4,0
+failures,0,4,0
+famrel,1,5,0
+freetime,1,5,0
+goout,1,5,0
+Dalc,1,5,0
+Walc,1,5,0
+health,1,5,0
+absences,0,93,0
+G1,0,20,0
+G2,0,20,0
+G3,0,20,0
