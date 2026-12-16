@@ -1,0 +1,14 @@
+term,logOR_Medium+_vs_Low,logOR_High_vs_LowMed,diff,diff_ci_low,diff_ci_high,ci_excludes_zero
+const,4.4,-1.853,-6.253,-9.392,-4.912,True
+raisedhands_z,1.074,0.77,-0.304,-1.685,0.631,False
+VisITedResources_z,0.981,0.59,-0.391,-1.374,0.415,False
+AnnouncementsView_z,0.96,-0.022,-0.983,-2.014,-0.228,True
+Discussion_z,0.248,0.252,0.003,-0.685,0.645,False
+middle,0.016,-0.737,-0.753,-2.006,0.344,False
+high_sch,0.262,-0.174,-0.436,-2.496,1.653,False
+male,-0.59,-0.562,0.028,-1.091,1.218,False
+sem2,-0.48,0.225,0.705,-0.363,2.122,False
+absent_gt7,-3.118,-3.203,-0.085,-2.08,1.575,False
+par_good,0.398,0.364,-0.034,-1.441,1.317,False
+par_survey,1.043,1.099,0.056,-1.302,1.418,False
+mum,-0.071,1.278,1.349,0.117,2.815,True

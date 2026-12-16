@@ -1,0 +1,13 @@
+indicator,group_a,group_b,z,p,p_holm
+Raised hands,lowerlevel,MiddleSchool,-5.5951,0.0,0.0
+Raised hands,lowerlevel,HighSchool,-0.845,0.3981,0.3981
+Raised hands,MiddleSchool,HighSchool,2.0165,0.0437,0.0875
+Resource visits,lowerlevel,MiddleSchool,-1.8158,0.0694,0.2082
+Resource visits,lowerlevel,HighSchool,0.7197,0.4717,0.4717
+Resource visits,MiddleSchool,HighSchool,1.6627,0.0964,0.2082
+Announcement views,lowerlevel,MiddleSchool,-4.7838,0.0,0.0
+Announcement views,lowerlevel,HighSchool,-1.2115,0.2257,0.4389
+Announcement views,MiddleSchool,HighSchool,1.2281,0.2194,0.4389
+Discussion,lowerlevel,MiddleSchool,-2.759,0.0058,0.0116
+Discussion,lowerlevel,HighSchool,-2.9263,0.0034,0.0103
+Discussion,MiddleSchool,HighSchool,-1.5512,0.1208,0.1208

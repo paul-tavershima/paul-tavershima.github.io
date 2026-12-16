@@ -1,0 +1,5 @@
+indicator,lower (mean/median),middle (mean/median),high (mean/median),H,p,epsilon_sq
+Raised hands,38.4 / 32,53.9 / 69,43.2 / 39,31.8788,0.0,0.0666
+Resource visits,50.8 / 52,58.6 / 73,50.6 / 51,4.939,0.0846,0.0103
+Announcement views,31.4 / 23,43.3 / 42,36.9 / 33,22.9036,0.0,0.0478
+Discussion,38.4 / 33,45.9 / 41,53.1 / 44,12.6365,0.0018,0.0264

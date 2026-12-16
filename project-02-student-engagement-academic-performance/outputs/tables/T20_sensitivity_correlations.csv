@@ -1,0 +1,7 @@
+version,n,Raised hands,Resource visits,Announcement views,Discussion
+A primary (480),480,0.649,0.664,0.546,0.318
+B no duplicate copies (478),478,0.648,0.661,0.543,0.313
+C drop G-07 record (479),479,0.648,0.663,0.544,0.32
+D re-mapped: Lower level (n=195),195,0.601,0.631,0.523,0.136
+D re-mapped: Middle school (n=252),252,0.689,0.7,0.548,0.439
+D re-mapped: High school (n=33),33,0.742,0.624,0.688,0.539

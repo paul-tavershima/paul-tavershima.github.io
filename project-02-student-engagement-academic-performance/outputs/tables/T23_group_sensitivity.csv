@@ -1,0 +1,11 @@
+definition,A low/low,B high/Low,C low/High,D high/High
+"Primary: stage-relative quartiles, 4 indicators",92,0,1,77
+Stage-relative tertiles (bottom/top third),106,0,5,100
+Stage-relative halves (below/above median),119,8,18,124
+Whole-sample quartiles (not stage-relative),91,0,3,75
+"Quartiles, excluding Discussion",91,0,2,80
+"Quartiles, classroom + resources only",94,1,3,79
+Single indicator: Raised hands (quartiles),86,3,6,85
+Single indicator: Resource visits (quartiles),85,1,5,74
+Single indicator: Announcement views (quartiles),81,6,8,63
+Single indicator: Discussion (quartiles),59,20,17,60

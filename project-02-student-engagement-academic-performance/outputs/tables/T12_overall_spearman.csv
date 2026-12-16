@@ -1,0 +1,5 @@
+indicator,n,rho,ci_low,ci_high,p
+Raised hands,480,0.6493,0.5885,0.7029,0.0
+Resource visits,480,0.6637,0.6046,0.7156,0.0
+Announcement views,480,0.5457,0.4747,0.6097,0.0
+Discussion,480,0.318,0.2331,0.3981,0.0

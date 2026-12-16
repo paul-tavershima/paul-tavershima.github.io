@@ -1,0 +1,7 @@
+item,finding,action
+Rows / columns,480 / 17 verified; 0 missing; all engagement values 0-100,None
+Duplicates,2 exact duplicate rows (2 semester pairs); not removed,Sensitivity analysis without them (478)
+Stage-grade,lowerlevel/G-07 (1 row) conflicts with 100 MiddleSchool G-07 rows; lowerlevel/G-05 (3 rows) ambiguous,Not reassigned; flags added; sensitivity C and D
+Labels,Inconsistent nationality/place spelling,Left unchanged; variables unused
+Derived,"y (L=1,M=2,H=3), absent_gt7, dup_second_copy, stage_grade_flag, stage_remapped",Added to working copy only
+Raw file,Kept unedited in data/raw/,All work on data/xapi-working.csv

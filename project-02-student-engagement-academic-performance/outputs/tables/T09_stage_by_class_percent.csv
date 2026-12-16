@@ -1,0 +1,10 @@
+stage,class,n,stage_total,percent,ci_low,ci_high
+Lower level,Low,65,199,32.7,26.5,39.5
+Lower level,Medium,79,199,39.7,33.2,46.6
+Lower level,High,55,199,27.6,21.9,34.2
+Middle school,Low,54,248,21.8,17.1,27.3
+Middle school,Medium,118,248,47.6,41.4,53.8
+Middle school,High,76,248,30.6,25.2,36.6
+High school,Low,8,33,24.2,12.8,41.0
+High school,Medium,14,33,42.4,27.2,59.2
+High school,High,11,33,33.3,19.8,50.4

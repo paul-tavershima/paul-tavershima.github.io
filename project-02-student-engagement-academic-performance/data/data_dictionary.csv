@@ -1,0 +1,18 @@
+variable,group,type,description,values
+gender,Demographic,binary,Student gender,M; F
+NationalITy,Demographic,categorical,Student nationality,14 categories; inconsistent spellings
+PlaceofBirth,Demographic,categorical,Place of birth,14 categories
+StageID,Context,categorical,Educational stage,lowerlevel; MiddleSchool; HighSchool
+GradeID,Context,categorical,School grade,G-02 to G-12 (G-01 and G-03 absent)
+SectionID,Context,categorical,Classroom section,A; B; C
+Topic,Context,categorical,Course topic (subject),"12 subjects, e.g. IT, French, Arabic, Math"
+Semester,Context,binary,School semester,F = first; S = second
+Relation,Family,binary,Parent responsible for the student,Father; Mum
+raisedhands,Engagement (classroom),integer 0-100,How often the student raised a hand in class,Calculation not documented in sources reached
+VisITedResources,Engagement (platform),integer 0-100,How often the student visited course content,Calculation not documented
+AnnouncementsView,Engagement (platform),integer 0-100,How often the student viewed announcements,Calculation not documented
+Discussion,Engagement (platform),integer 0-100,Participation in discussion groups,Calculation not documented
+ParentAnsweringSurvey,Family,binary,Whether a parent answered the school survey,Yes; No
+ParentschoolSatisfaction,Family,binary,Parent satisfaction with the school,Good; Bad
+StudentAbsenceDays,Context,binary,Absence days category,Under-7; Above-7
+Class,Outcome,ordinal,Academic performance category from total grade,L (0-69); M (70-89); H (90-100)*

@@ -1,0 +1,5 @@
+indicator,P(M>L),P(H>M),P(H>L),% of Low students at or above High 25th pct,% of High students at or below Low 75th pct
+Raised hands,0.849,0.727,0.949,4.724,6.338
+Resource visits,0.88,0.71,0.961,3.15,4.225
+Announcement views,0.82,0.641,0.901,11.811,12.676
+Discussion,0.657,0.603,0.737,45.669,45.775

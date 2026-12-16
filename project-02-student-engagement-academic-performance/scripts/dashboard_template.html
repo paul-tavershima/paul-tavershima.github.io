@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student engagement dashboard | Paul T. Tavershima</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fa;color:#26394b;font:15px/1.6 "DM Sans",Arial,sans-serif}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header{background:linear-gradient(120deg,#10263f,#164b5b);color:#fff;padding:22px 0 26px}
+header a{color:#8ce4dc;font-weight:700;text-decoration:none}h1,h2,h3{font-family:"Manrope",sans-serif;color:#10263f;line-height:1.25}h1{color:#fff;margin:12px 0 4px;font-size:clamp(1.4rem,4vw,2rem)}
+.filters{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2eaee;padding:10px 0}.filters .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+label{font-size:.82rem;font-weight:700}select{font:inherit;padding:5px 8px;border:1px solid #c8d9e3;border-radius:8px;background:#fff;color:#10263f;margin-left:4px;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi,.card{background:#fff;border:1px solid #e2eaee;border-radius:14px;padding:16px 18px;min-width:0}
+.kpi b{display:block;font:800 1.7rem "Manrope",sans-serif;color:#10263f}.kpi span{font-size:.8rem;color:#53697c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h2{font-size:1.05rem;margin:0 0 4px}.card p{margin:4px 0 8px;color:#53697c;font-size:.87rem}.full{grid-column:1/-1}
+svg{width:100%;height:auto;display:block;font:12px "DM Sans",sans-serif;fill:#53697c}
+.legend{display:flex;gap:14px;font-size:.8rem;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.ex{font-size:.82rem;color:#26394b;background:#f5f8fa;border-radius:8px;padding:8px 11px;margin-top:6px}.ex b{color:#0f7d79}
+.warn{color:#805a1d;font-size:.82rem;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:6px 8px;border-bottom:1px solid #e2eaee;text-align:left}.tw{overflow-x:auto}
+#tip{position:fixed;pointer-events:none;background:#10263f;color:#fff;padding:6px 9px;border-radius:7px;font-size:.8rem;display:none;z-index:9;max-width:240px}
+footer{margin:22px 0;font-size:.8rem;color:#53697c}footer a{color:#0f7d79;overflow-wrap:anywhere}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}svg{font-size:14px}}
+</style></head><body>
+<header><div class="wrap"><a href="../">← Project page</a><h1>Student engagement and performance dashboard</h1><div>480 student records · one LMS (Kalboard 360) · Paul T. Tavershima | Data &amp; Insight</div></div></header>
+<div class="filters"><div class="wrap">
+<label>Stage<select id="fs"><option value="">All stages</option><option value="0">Lower level</option><option value="1">Middle school</option><option value="2">High school</option></select></label>
+<label>Absence<select id="fa"><option value="">All</option><option value="0">7 days or fewer</option><option value="1">More than 7 days</option></select></label>
+<label>Indicator<select id="fi"><option value="0">Raised hands</option><option value="1">Resource visits</option><option value="2">Announcement views</option><option value="3">Discussion</option></select></label>
+<span id="note" class="warn"></span></div></div>
+<main class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section class="card"><h2>Performance mix by stage</h2><p>Percent of students in each performance category within each stage (denominators shown).</p><div class="legend"><span><i style="background:#A86F12"></i>Low</span><span><i style="background:#16A6A0"></i>Medium</span><span><i style="background:#10263F"></i>High</span></div><div id="mix"></div>
+<div class="ex"><b>Read:</b> each bar totals 100% of that stage's students. <b>Cannot show:</b> why stages differ; the high-school bar rests on very few students.</div></section>
+<section class="card"><h2>Selected indicator by performance category</h2><p id="ind-t"></p><div id="box"></div>
+<div class="ex"><b>Read:</b> dark bar = middle 50% of students; thin line = 10th to 90th percentile; white dot = median; vertical axis 0–100 of recorded activity. <b>Overlap means</b> an indicator value cannot classify an individual student. <b>Cannot show:</b> that activity causes performance.</div></section>
+<section class="card"><h2>Strength of association with performance</h2><p>Spearman ρ with 95% interval for the selected stage and absence group.</p><div id="rho"></div>
+<div class="ex"><b>Read:</b> further right = stronger positive association; 0 = none. Wide lines mean uncertainty. <b>Cannot show:</b> causation; intervals assume independent records.</div></section>
+<section class="card"><h2>Same indicator, stage by stage</h2><p id="stg-t"></p><div id="stg"></div>
+<div class="ex"><b>Read:</b> a higher dot in one stage is <b>not</b> evidence of a stronger relationship when intervals overlap. Formal tests (full analysis) found a stage difference only for discussion. Respects the absence filter.</div></section>
+<section class="card full"><h2>Relative engagement groups</h2><p>Students are placed in the top quarter, middle half or bottom quarter of a composite of the four indicators <b>within their own stage</b> (fixed definition; follows the stage and absence filters). These are relative positions, not benchmarks.</p><div class="tw" id="grp"></div>
+<div class="ex"><b>Cannot show:</b> anything about an individual. An empty cell means no student matched under this definition, not that none could exist.</div></section>
+<section class="card full"><h2>Fixed results from the full analysis (480 records)</h2><div class="tw"><table>
+<tr><th>Indicator</th><th>ρ all</th><th>ρ lower level (n=199)</th><th>ρ middle (n=248)</th><th>ρ high (n=33)</th><th>Adjusted OR per SD (95% CI)</th></tr>
+<tr><td>Raised hands</td><td>.65</td><td>.61</td><td>.68</td><td>.74</td><td>2.20 (1.57–3.09)</td></tr>
+<tr><td>Resource visits</td><td>.66</td><td>.64</td><td>.69</td><td>.62</td><td>2.36 (1.66–3.34)</td></tr>
+<tr><td>Announcement views</td><td>.55</td><td>.53</td><td>.53</td><td>.69</td><td>1.18 (0.86–1.63)</td></tr>
+<tr><td>Discussion</td><td>.32</td><td>.13</td><td>.44</td><td>.54</td><td>1.25 (0.97–1.60)</td></tr></table></div>
+<p>Adjusted for the other indicators, recorded absence, gender, semester, stage and family variables (ordinal logistic model M4). Only discussion differs by stage (Holm p = .003).</p></section>
+<section class="card full"><h2>Limitations</h2><p style="color:#26394b">Associations only. One institution; not representative of other schools or platforms. No student ID, so records may not be independent and nothing is longitudinal. The high-school group has 33 records. Indicator construction is undocumented. No universal engagement threshold is implied, and no student should be judged from these charts. Filtered groups under 10 students show no interval.</p></section>
+</div>
+<footer>Data: Amrieh, E. A., Hamtini, T., &amp; Aljarah, I. (2016). <i>xAPI-Edu-Data</i>, CC BY-SA 4.0. <a href="../data/README.md">Dataset documentation</a> · <a href="../report/student-engagement-report.pdf">Full report</a></footer>
+</main><div id="tip"></div>
+<script>
+const COLS=__COLS__;const D=__ROWS__.map(r=>({st:r[0],c:r[1],v:[r[2],r[3],r[4],r[5]],ab:r[6],g:r[7]}));
+const SH=["Lower","Middle","High"],INAMES=["Raised hands","Resource visits","Announcement views","Discussion"],SN=["Lower level","Middle school","High school"],CC=["#A86F12","#16A6A0","#10263F"],CN=["Low","Medium","High"];
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",tip=$("tip");
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a){const e=el("text",Object.assign({x,y},a||{}),p);e.textContent=s;return e}
+function svg(h,vw){return el("svg",{viewBox:`0 0 ${vw||520} ${h}`,role:"img"})}
+function q(a,p){const s=[...a].sort((x,y)=>x-y);if(!s.length)return NaN;const i=(s.length-1)*p,f=Math.floor(i),c=Math.ceil(i);return s[f]+(s[c]-s[f])*(i-f)}
+function ranks(a){const idx=a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]),r=Array(a.length);let i=0;while(i<idx.length){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;const m=(i+j)/2+1;for(let k=i;k<=j;k++)r[idx[k][1]]=m;i=j+1}return r}
+function rho(rows,k){const n=rows.length;if(n<4)return null;const a=ranks(rows.map(r=>r.v[k])),b=ranks(rows.map(r=>r.c));const ma=a.reduce((s,x)=>s+x)/n,mb=b.reduce((s,x)=>s+x)/n;let sab=0,saa=0,sbb=0;for(let i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)**2;sbb+=(b[i]-mb)**2}const r=sab/Math.sqrt(saa*sbb);if(n<=3||Math.abs(r)>=1)return{r,n,lo:NaN,hi:NaN};const z=Math.atanh(r),se=Math.sqrt((1+r*r/2)/(n-3));return{r,n,lo:Math.tanh(z-1.96*se),hi:Math.tanh(z+1.96*se)}}
+function rows(){const s=$("fs").value,a=$("fa").value;return D.filter(d=>(s===""||d.st==+s)&&(a===""||d.ab==+a))}
+function rhoPlot(host,items,xmax){const h=34+items.length*46,S=svg(h,600),L=170,W=340;host.append(S);
+ const X=v=>L+(v+0.1)/(1.1)*W;for(let t=0;t<=1;t+=.25){el("line",{x1:X(t),x2:X(t),y1:8,y2:h-26,stroke:"#e2eaee"},S);txt(S,X(t),h-10,t.toFixed(2),{"text-anchor":"middle"})}
+ el("line",{x1:X(0),x2:X(0),y1:8,y2:h-26,stroke:"#8A9AAB"},S);
+ items.forEach((it,i)=>{const y=26+i*46;txt(S,L-8,y+4,it.label,{"text-anchor":"end",fill:"#26394b"});if(!it.m){txt(S,L+6,y+4,"too few students",{});return}
+ if(!isNaN(it.m.lo)&&it.m.n>=10)el("line",{x1:X(it.m.lo),x2:X(it.m.hi),y1:y,y2:y,stroke:it.col,"stroke-width":2},S);
+ const c=el("circle",{cx:X(it.m.r),cy:y,r:6,fill:it.col,tabindex:0},S);const msg=`${it.label}: ρ = ${it.m.r.toFixed(2)}`+(it.m.n>=10?` (95% CI ${it.m.lo.toFixed(2)} to ${it.m.hi.toFixed(2)})`:"")+`, n = ${it.m.n}`;
+ c.addEventListener("mousemove",e=>{tip.style.display="block";tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px";tip.textContent=msg});c.addEventListener("mouseleave",()=>tip.style.display="none");c.append(Object.assign(el("title",{}),{textContent:msg}));
+ txt(S,X(Math.min(1,(isNaN(it.m.hi)?it.m.r:it.m.hi)))+8,y+4,it.m.r.toFixed(2)+(it.m.n<50?" (n="+it.m.n+")":""),{fill:"#10263F"})})}
+function draw(){
+ const R=rows(),k=+$("fi").value,n=R.length;$("note").textContent=n<50?`Small group (n = ${n}): interpret with great care`:"";
+ const cnt=[0,1,2].map(c=>R.filter(d=>d.c==c).length),med=q(R.map(d=>d.v[k]),.5);
+ $("kpis").innerHTML=`<div class="kpi"><b>${n}</b><span>student records in view</span></div><div class="kpi"><b>${n?Math.round(100*cnt[0]/n):0}% / ${n?Math.round(100*cnt[1]/n):0}% / ${n?Math.round(100*cnt[2]/n):0}%</b><span>Low / Medium / High (n = ${n})</span></div><div class="kpi"><b>${isNaN(med)?"–":med}</b><span>median ${INAMES[k].toLowerCase()} (0–100)</span></div><div class="kpi"><b>${n?Math.round(100*R.filter(d=>d.ab).length/n):0}%</b><span>with more than 7 recorded absence days</span></div>`;
+ // mix
+ let h=$("mix");h.innerHTML="";let S=svg(170);h.append(S);const ab=$("fa").value;
+ [0,1,2].forEach((s,i)=>{const g=D.filter(d=>d.st==s&&(ab===""||d.ab==+ab)),y=14+i*50;txt(S,140,y+17,`${SH[s]} (n=${g.length})`,{"text-anchor":"end",fill:"#26394b"});let x=146;
+  [0,1,2].forEach(c=>{const m=g.filter(d=>d.c==c).length,w=g.length?m/g.length*360:0;if(w>0){const r=el("rect",{x,y,width:Math.max(w-2,1),height:28,fill:CC[c],tabindex:0},S);const msg=`${SN[s]}, ${CN[c]}: ${m} of ${g.length} (${Math.round(100*m/g.length)}%)`;r.append(Object.assign(el("title",{}),{textContent:msg}));r.addEventListener("mousemove",e=>{tip.style.display="block";tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px";tip.textContent=msg});r.addEventListener("mouseleave",()=>tip.style.display="none");if(w>34)txt(S,x+w/2-1,y+18,Math.round(100*m/g.length)+"%",{"text-anchor":"middle",fill:"#fff"})}x+=w})});
+ // box
+ $("ind-t").textContent=`${INAMES[k]} (0–100), by performance category; n = ${cnt.join(" / ")}.`;
+ h=$("box");h.innerHTML="";S=svg(240);h.append(S);const Y=v=>14+(100-v)*1.7;[0,25,50,75,100].forEach(t=>{el("line",{x1:50,x2:510,y1:Y(t),y2:Y(t),stroke:"#e2eaee"},S);txt(S,44,Y(t)+4,t,{"text-anchor":"end"})});
+ [0,1,2].forEach(c=>{const v=R.filter(d=>d.c==c).map(d=>d.v[k]),cx=120+c*140;txt(S,cx,232,`${CN[c]} (n=${v.length})`,{"text-anchor":"middle"});if(v.length<3)return;
+  const a=q(v,.1),b=q(v,.25),m=q(v,.5),d3=q(v,.75),e=q(v,.9);el("line",{x1:cx,x2:cx,y1:Y(e),y2:Y(a),stroke:CC[c],"stroke-width":1.5},S);
+  const bx=el("rect",{x:cx-14,y:Y(d3),width:28,height:Math.max(Y(b)-Y(d3),2),fill:CC[c],rx:3,tabindex:0},S);const msg=`${CN[c]}: median ${m}, middle 50% ${b}–${d3}, 10th–90th percentile ${a}–${e}, n = ${v.length}`;bx.append(Object.assign(el("title",{}),{textContent:msg}));bx.addEventListener("mousemove",ev=>{tip.style.display="block";tip.style.left=ev.clientX+12+"px";tip.style.top=ev.clientY+12+"px";tip.textContent=msg});bx.addEventListener("mouseleave",()=>tip.style.display="none");
+  el("circle",{cx,cy:Y(m),r:4.5,fill:"#fff",stroke:"#10263F"},S)});
+ // rho all indicators
+ h=$("rho");h.innerHTML="";rhoPlot(h,INAMES.map((nm,i)=>({label:nm,m:rho(R,i),col:i==k?"#10263F":"#16A6A0"})));
+ // by stage for selected indicator
+ $("stg-t").textContent=`${INAMES[k]}: ρ within each stage, absence filter applied.`;h=$("stg");h.innerHTML="";
+ rhoPlot(h,[0,1,2].map(s=>({label:`${SH[s]} (n=${D.filter(d=>d.st==s&&(ab===""||d.ab==+ab)).length})`,m:rho(D.filter(d=>d.st==s&&(ab===""||d.ab==+ab)),k),col:["#A86F12","#16A6A0","#10263F"][s]})));
+ // groups
+ const G=[[0,0,0],[0,0,0],[0,0,0]];R.forEach(d=>{G[2-d.g][d.c]++});const colt=[0,1,2].map(c=>cnt[c]);
+ const names=["Top quarter of engagement","Middle half","Bottom quarter of engagement"],lab={"0,0":"Group B","0,2":"Group D","2,0":"Group A","2,2":"Group C"};
+ $("grp").innerHTML=`<table><tr><th>Relative engagement within stage</th>${CN.map((c,i)=>`<th>${c} performance (n=${colt[i]})</th>`).join("")}</tr>`+G.map((r,i)=>`<tr><td>${names[i]}</td>${r.map((v,j)=>{const l=lab[(i==0?0:i==2?2:-1)+","+j];const hl=l?(l=="Group A"||l=="Group D"?"#e3f5f4":"#fdf3e1"):"";return`<td style="background:${hl}"><b>${v}</b> ${colt[j]?`(${Math.round(100*v/colt[j])}% of column)`:""}${l?` · ${l}`:""}</td>`}).join("")}</tr>`).join("")+"</table>";
+}
+["fs","fa","fi"].forEach(i=>$(i).addEventListener("change",draw));draw();
+</script></body></html>

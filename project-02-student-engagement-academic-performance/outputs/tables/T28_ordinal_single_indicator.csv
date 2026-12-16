@@ -1,0 +1,5 @@
+model,term,OR,ci_low,ci_high
+Single indicator only,raisedhands_z,5.196,4.073,6.629
+Single indicator only,VisITedResources_z,6.107,4.703,7.931
+Single indicator only,AnnouncementsView_z,3.221,2.625,3.952
+Single indicator only,Discussion_z,1.849,1.547,2.209

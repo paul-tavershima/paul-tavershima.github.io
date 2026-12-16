@@ -1,0 +1,13 @@
+indicator,stage,n,rho,ci_low,ci_high
+Raised hands,Lower level,199,0.6119,0.5075,0.6986
+Raised hands,Middle school,248,0.6777,0.5954,0.7459
+Raised hands,High school,33,0.7422,0.5014,0.8763
+Resource visits,Lower level,199,0.6401,0.5404,0.7221
+Resource visits,Middle school,248,0.6901,0.61,0.7563
+Resource visits,High school,33,0.6241,0.328,0.8086
+Announcement views,Lower level,199,0.5318,0.4162,0.6305
+Announcement views,Middle school,248,0.5334,0.431,0.6223
+Announcement views,High school,33,0.688,0.4188,0.8461
+Discussion,Lower level,199,0.1308,-0.009,0.2657
+Discussion,Middle school,248,0.44,0.3284,0.5394
+Discussion,High school,33,0.5391,0.2165,0.7556
